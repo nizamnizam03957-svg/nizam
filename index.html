@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AturHidup — Pengelola Keuangan, Kehidupan, Jadwal & Utang Piutang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button id="btnMobileMenu" class="icon-btn" aria-label="Buka menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="brand-inline">
+                <span class="brand-logo-sm">A</span>
+                <span>AturHidup</span>
+            </div>
+            <button id="btnThemeMobile" class="icon-btn" aria-label="Ubah tema" title="Ubah tema">
+                <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </header>
+
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div>
+                        <h1 class="brand-name">AturHidup</h1>
+                        <p class="brand-tagline">Asisten Pribadi Harian</p>
+                    </div>
+                </div>
+                <button id="btnCloseSidebar" class="icon-btn mobile-only" aria-label="Tutup menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <nav class="nav-menu" aria-label="Navigasi utama">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                    <span>Ringkasan</span>
+                </button>
+                <button class="nav-item" data-tab="finance">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1.5"/></svg>
+                    <span>Keuangan</span>
+                    <span class="nav-badge" id="badgeFinance"></span>
+                </button>
+                <button class="nav-item" data-tab="daily">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>Kehidupan Harian</span>
+                    <span class="nav-badge" id="badgeDaily"></span>
+                </button>
+                <button class="nav-item" data-tab="schedule">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Jadwal &amp; Agenda</span>
+                    <span class="nav-badge" id="badgeSchedule"></span>
+                </button>
+                <button class="nav-item" data-tab="debts">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Utang &amp; Piutang</span>
+                    <span class="nav-badge warning" id="badgeDebts"></span>
+                </button>
+                <div class="nav-divider"></div>
+                <button class="nav-item" data-tab="settings">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Data &amp; Pengaturan</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar" id="sidebarAvatar">N</div>
+                    <div class="user-meta">
+                        <div class="user-name" id="sidebarUserName">Pengguna</div>
+                        <div class="user-status">Data tersimpan lokal</div>
+                    </div>
+                    <button id="btnThemeDesktop" class="icon-btn" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">
+                        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Sample data notice banner -->
+            <div id="demoBanner" class="demo-banner hidden">
+                <div class="demo-banner-text">
+                    <span class="pill pill-info">Mode Contoh</span>
+                    <span>Aplikasi ini menampilkan data contoh agar Anda bisa langsung mencoba semua fitur.</span>
+                </div>
+                <div class="demo-banner-actions">
+                    <button id="btnClearDemo" class="btn btn-sm btn-outline">Kosongkan &amp; Mulai Data Sendiri</button>
+                    <button id="btnDismissDemo" class="icon-btn" title="Tutup pemberitahuan">&times;</button>
+                </div>
+            </div>
+
+            <!-- VIEW 1: DASHBOARD -->
+            <section id="view-dashboard" class="view active">
+                <div class="page-header">
+                    <div>
+                        <p class="eyebrow" id="liveDateText">Memuat tanggal...</p>
+                        <h2 class="page-title" id="greetingTitle">Selamat datang!</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" data-quick="transaction">+ Transaksi</button>
+                        <button class="btn btn-secondary" data-quick="task">+ Tugas</button>
+                        <button class="btn btn-secondary" data-quick="event">+ Agenda</button>
+                        <button class="btn btn-secondary" data-quick="debt">+ Utang/Piutang</button>
+                    </div>
+                </div>
+
+                <!-- KPI Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Total Saldo Kas</span>
+                            <span class="kpi-icon kpi-emerald">Rp</span>
+                        </div>
+                        <div class="kpi-value" id="dashTotalBalance">Rp 0</div>
+                        <div class="kpi-sub" id="dashWalletCount">0 dompet aktif</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Arus Kas Bulan Ini</span>
+                            <span class="kpi-icon kpi-blue">⇄</span>
+                        </div>
+                        <div class="kpi-value" id="dashMonthNet">Rp 0</div>
+                        <div class="kpi-sub">
+                            <span class="text-income" id="dashMonthIn">+Rp 0</span> ·
+                            <span class="text-expense" id="dashMonthOut">-Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Kehidupan Hari Ini</span>
+                            <span class="kpi-icon kpi-purple">✓</span>
+                        </div>
+                        <div class="kpi-value" id="dashDailyProgress">0%</div>
+                        <div class="kpi-sub" id="dashDailyDetail">0 tugas · 0 kebiasaan</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Posisi Utang &amp; Piutang</span>
+                            <span class="kpi-icon kpi-amber">⚖</span>
+                        </div>
+                        <div class="kpi-value" id="dashDebtNet">Rp 0</div>
+                        <div class="kpi-sub">
+                            <span class="text-income" id="dashTotalReceivable">Piutang Rp 0</span> ·
+                            <span class="text-expense" id="dashTotalPayable">Utang Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard 2-Column Content -->
+                <div class="dashboard-grid">
+                    <!-- Left Column -->
+                    <div class="col-stack">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Agenda Terdekat</h3>
+                                    <p class="card-sub">Kegiatan hari ini dan 7 hari ke depan</p>
+                                </div>
+                                <button class="btn-link" data-goto="schedule">Lihat Kalender &rarr;</button>
+                            </div>
+                            <div id="dashUpcomingEvents" class="list-stack"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Fokus Tugas &amp; Kebiasaan</h3>
+                                    <p class="card-sub">Centang langsung untuk memperbarui progres</p>
+                                </div>
+                                <button class="btn-link" data-goto="daily">Kelola Harian &rarr;</button>
+                            </div>
+                            <div id="dashDailyChecklist" class="list-stack"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-stack">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Grafik Keuangan 6 Bulan</h3>
+                                    <p class="card-sub">Perbandingan pemasukan &amp; pengeluaran</p>
+                                </div>
+                                <button class="btn-link" data-goto="finance">Detail &rarr;</button>
+                            </div>
+                            <div id="dashFinanceChart" class="chart-box"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Pengingat Utang &amp; Piutang</h3>
+                                    <p class="card-sub">Jatuh tempo terdekat &amp; yang perlu perhatian</p>
+                                </div>
+                                <button class="btn-link" data-goto="debts">Kelola &rarr;</button>
+                            </div>
+                            <div id="dashDebtReminders" class="list-stack"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Transaksi Terakhir</h3>
+                                    <p class="card-sub">Aktivitas keuangan terbaru Anda</p>
+                                </div>
+                                <button class="btn-link" data-goto="finance">Semua &rarr;</button>
+                            </div>
+                            <div id="dashRecentTx" class="list-stack"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: FINANCE -->
+            <section id="view-finance" class="view">
+                <div class="page-header">
+                    <div>
+                        <p class="eyebrow">Manajemen Keuangan</p>
+                        <h2 class="page-title">Keuangan &amp; Anggaran</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button id="btnAddWallet" class="btn btn-secondary">+ Dompet</button>
+                        <button id="btnAddBudget" class="btn btn-secondary">+ Anggaran</button>
+                        <button id="btnAddGoal" class="btn btn-secondary">+ Target Tabungan</button>
+                        <button id="btnExportCsv" class="btn btn-outline">Ekspor CSV</button>
+                        <button id="btnAddTransaction" class="btn btn-primary">+ Catat Transaksi</button>
+                    </div>
+                </div>
+
+                <!-- Wallets Strip -->
+                <div class="section-block">
+                    <div class="section-title-row">
+                        <h3>Dompet &amp; Rekening Saya</h3>
+                        <span class="muted" id="financeTotalAllWallets">Total: Rp 0</span>
+                    </div>
+                    <div id="walletsGrid" class="wallets-grid"></div>
+                </div>
+
+                <!-- Sub-tabs in Finance -->
+                <div class="subtabs" role="tablist">
+                    <button class="subtab active" data-fintab="transactions">Riwayat Transaksi</button>
+                    <button class="subtab" data-fintab="analytics">Analisis &amp; Grafik</button>
+                    <button class="subtab" data-fintab="budgets">Anggaran Bulanan</button>
+                    <button class="subtab" data-fintab="goals">Target Tabungan</button>
+                </div>
+
+                <!-- Finance Tab: Transactions -->
+                <div id="fintab-transactions" class="subtab-panel active">
+                    <div class="card">
+                        <div class="filter-bar">
+                            <input type="search" id="txSearch" class="input" placeholder="Cari catatan atau kategori...">
+                            <input type="month" id="txFilterMonth" class="input">
+                            <select id="txFilterType" class="input">
+                                <option value="all">Semua Jenis</option>
+                                <option value="income">Pemasukan</option>
+                                <option value="expense">Pengeluaran</option>
+                                <option value="transfer">Transfer</option>
+                            </select>
+                            <select id="txFilterWallet" class="input">
+                                <option value="all">Semua Dompet</option>
+                            </select>
+                        </div>
+                        <div class="summary-strip" id="txFilterSummary"></div>
+                        <div id="transactionsList" class="table-list"></div>
+                    </div>
+                </div>
+
+                <!-- Finance Tab: Analytics -->
+                <div id="fintab-analytics" class="subtab-panel">
+                    <div class="two-col-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Pengeluaran per Kategori</h3>
+                                    <p class="card-sub" id="analyticsMonthLabel">Bulan ini</p>
+                                </div>
+                                <input type="month" id="analyticsMonthInput" class="input input-sm">
+                            </div>
+                            <div id="expenseDonutChart" class="donut-container"></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Tren 6 Bulan Terakhir</h3>
+                                    <p class="card-sub">Pemasukan vs Pengeluaran</p>
+                                </div>
+                            </div>
+                            <div id="financeMonthlyBarChart" class="chart-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance Tab: Budgets -->
+                <div id="fintab-budgets" class="subtab-panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Batas Anggaran Bulanan</h3>
+                                <p class="card-sub">Pantau agar pengeluaran tidak melebihi batas</p>
+                            </div>
+                            <input type="month" id="budgetMonthInput" class="input input-sm">
+                        </div>
+                        <div id="budgetsList" class="budgets-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Finance Tab: Goals -->
+                <div id="fintab-goals" class="subtab-panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Target Tabungan &amp; Impian</h3>
+                                <p class="card-sub">Sisihkan dana secara bertahap hingga tercapai</p>
+                            </div>
+                        </div>
+                        <div id="goalsList" class="goals-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: DAILY LIFE -->
+            <section id="view-daily" class="view">
+                <div class="page-header">
+                    <div>
+                        <p class="eyebrow">Produktivitas &amp; Keseimbangan</p>
+                        <h2 class="page-title">Kehidupan Sehari-hari</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button id="btnAddHabit" class="btn btn-secondary">+ Kebiasaan Rutin</button>
+                        <button id="btnAddTask" class="btn btn-primary">+ Tugas Baru</button>
+                    </div>
+                </div>
+
+                <div class="daily-grid">
+                    <!-- Tasks Panel -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Daftar Tugas &amp; Aktivitas</h3>
+                                <p class="card-sub" id="tasksCountLabel">0 tugas aktif</p>
+                            </div>
+                            <div class="segmented" id="taskFilterGroup">
+                                <button class="seg-btn active" data-tfilter="pending">Aktif</button>
+                                <button class="seg-btn" data-tfilter="today">Hari Ini</button>
+                                <button class="seg-btn" data-tfilter="done">Selesai</button>
+                                <button class="seg-btn" data-tfilter="all">Semua</button>
+                            </div>
+                        </div>
+                        <div class="filter-bar compact">
+                            <input type="search" id="taskSearch" class="input" placeholder="Cari tugas...">
+                            <select id="taskFilterCat" class="input">
+                                <option value="all">Semua Kategori</option>
+                                <option value="Pribadi">Pribadi</option>
+                                <option value="Pekerjaan">Pekerjaan</option>
+                                <option value="Belajar">Belajar</option>
+                                <option value="Ibadah">Ibadah</option>
+                                <option value="Kesehatan">Kesehatan</option>
+                                <option value="Rumah">Rumah</option>
+                            </select>
+                        </div>
+                        <div id="tasksList" class="list-stack"></div>
+                    </div>
+
+                    <!-- Habits & Mood Column -->
+                    <div class="col-stack">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Pelacak Kebiasaan (7 Hari)</h3>
+                                    <p class="card-sub">Bangun konsistensi setiap hari</p>
+                                </div>
+                            </div>
+                            <div id="habitsGrid" class="habits-wrapper"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Jurnal &amp; Suasana Hati Hari Ini</h3>
+                                    <p class="card-sub" id="journalDateSub"></p>
+                                </div>
+                            </div>
+                            <form id="journalForm" class="journal-form">
+                                <div class="mood-picker" id="moodPicker">
+                                    <button type="button" class="mood-btn" data-mood="Produktif">🚀 Produktif</button>
+                                    <button type="button" class="mood-btn" data-mood="Bahagia">😊 Bahagia</button>
+                                    <button type="button" class="mood-btn" data-mood="Tenang">🌿 Tenang</button>
+                                    <button type="button" class="mood-btn" data-mood="Lelah">😴 Lelah</button>
+                                    <button type="button" class="mood-btn" data-mood="Stres">⚡ Tertekan</button>
+                                </div>
+                                <textarea id="journalNote" class="input textarea" rows="3" placeholder="Tuliskan catatan harian, rasa syukur, atau evaluasi hari ini..."></textarea>
+                                <div class="form-row-end">
+                                    <button type="submit" class="btn btn-primary btn-sm">Simpan Jurnal</button>
+                                </div>
+                            </form>
+                            <div id="journalHistory" class="journal-history"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: SCHEDULE & AGENDA -->
+            <section id="view-schedule" class="view">
+                <div class="page-header">
+                    <div>
+                        <p class="eyebrow">Perencanaan Waktu</p>
+                        <h2 class="page-title">Jadwal &amp; Agenda Kegiatan</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button id="btnTodayCal" class="btn btn-secondary">Ke Hari Ini</button>
+                        <button id="btnAddEvent" class="btn btn-primary">+ Tambah Agenda</button>
+                    </div>
+                </div>
+
+                <div class="schedule-grid">
+                    <!-- Interactive Calendar -->
+                    <div class="card">
+                        <div class="cal-header">
+                            <button id="btnPrevMonth" class="icon-btn" aria-label="Bulan sebelumnya">&lsaquo;</button>
+                            <h3 id="calMonthTitle">November 2026</h3>
+                            <button id="btnNextMonth" class="icon-btn" aria-label="Bulan berikutnya">&rsaquo;</button>
+                        </div>
+                        <div class="cal-legend">
+                            <span><i class="dot dot-event"></i> Agenda</span>
+                            <span><i class="dot dot-task"></i> Tugas</span>
+                            <span><i class="dot dot-debt"></i> Jatuh Tempo Utang/Piutang</span>
+                        </div>
+                        <div class="cal-weekdays">
+                            <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+                        </div>
+                        <div id="calendarDays" class="cal-days"></div>
+                    </div>
+
+                    <!-- Selected Day & Upcoming List -->
+                    <div class="col-stack">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 id="selectedDateTitle">Agenda Tanggal Terpilih</h3>
+                                    <p class="card-sub" id="selectedDateSub"></p>
+                                </div>
+                                <button id="btnAddEventOnDay" class="btn btn-sm btn-primary">+ Di Tanggal Ini</button>
+                            </div>
+                            <div id="selectedDayItems" class="list-stack"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Semua Agenda Mendatang</h3>
+                                    <p class="card-sub">Urutan kronologis kegiatan</p>
+                                </div>
+                                <select id="eventFilterCat" class="input input-sm">
+                                    <option value="all">Semua Kategori</option>
+                                    <option value="Rapat">Rapat / Kerja</option>
+                                    <option value="Belajar">Belajar / Kajian</option>
+                                    <option value="Keluarga">Keluarga / Sosial</option>
+                                    <option value="Kesehatan">Kesehatan</option>
+                                    <option value="Keuangan">Keuangan</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div id="upcomingEventsList" class="list-stack"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: DEBTS & RECEIVABLES -->
+            <section id="view-debts" class="view">
+                <div class="page-header">
+                    <div>
+                        <p class="eyebrow">Catatan Pinjaman &amp; Tagihan</p>
+                        <h2 class="page-title">Utang &amp; Piutang</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button id="btnAddReceivable" class="btn btn-secondary">+ Catat Piutang</button>
+                        <button id="btnAddPayable" class="btn btn-primary">+ Catat Utang</button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Piutang Aktif (Hak Saya)</span>
+                            <span class="kpi-icon kpi-emerald">↓</span>
+                        </div>
+                        <div class="kpi-value text-income" id="debtTotalReceivable">Rp 0</div>
+                        <div class="kpi-sub" id="debtCountReceivable">0 catatan belum lunas</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Utang Aktif (Kewajiban)</span>
+                            <span class="kpi-icon kpi-coral">↑</span>
+                        </div>
+                        <div class="kpi-value text-expense" id="debtTotalPayable">Rp 0</div>
+                        <div class="kpi-sub" id="debtCountPayable">0 catatan belum lunas</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Selisih Bersih</span>
+                            <span class="kpi-icon kpi-blue">⚖</span>
+                        </div>
+                        <div class="kpi-value" id="debtNetPosition">Rp 0</div>
+                        <div class="kpi-sub">Piutang dikurangi Utang</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Perlu Perhatian</span>
+                            <span class="kpi-icon kpi-amber">!</span>
+                        </div>
+                        <div class="kpi-value" id="debtDueSoonCount">0</div>
+                        <div class="kpi-sub">Jatuh tempo ≤ 7 hari / lewat</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header wrap">
+                        <div class="segmented" id="debtTabGroup">
+                            <button class="seg-btn active" data-dfilter="all">Semua Aktif</button>
+                            <button class="seg-btn" data-dfilter="receivable">Piutang (Orang Pinjam)</button>
+                            <button class="seg-btn" data-dfilter="payable">Utang (Saya Pinjam)</button>
+                            <button class="seg-btn" data-dfilter="settled">Sudah Lunas</button>
+                        </div>
+                        <input type="search" id="debtSearch" class="input input-sm" placeholder="Cari nama pihak atau catatan...">
+                    </div>
+                    <div id="debtsList" class="debts-grid"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: SETTINGS & DATA -->
+            <section id="view-settings" class="view">
+                <div class="page-header">
+                    <div>
+                        <p class="eyebrow">Preferensi &amp; Keamanan Data</p>
+                        <h2 class="page-title">Data &amp; Pengaturan</h2>
+                    </div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="card">
+                        <h3>Profil &amp; Tampilan</h3>
+                        <p class="card-sub mb-16">Sesuaikan nama tampilan dan preferensi tema.</p>
+                        <form id="profileForm" class="form-stack">
+                            <label class="field">
+                                <span>Nama Panggilan</span>
+                                <input type="text" id="settingUserName" class="input" placeholder="Contoh: Nizam">
+                            </label>
+                            <label class="field">
+                                <span>Tema Aplikasi</span>
+                                <select id="settingTheme" class="input">
+                                    <option value="light">Terang (Light Mode)</option>
+                                    <option value="dark">Gelap (Dark Mode)</option>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Cadangkan &amp; Pulihkan Data</h3>
+                        <p class="card-sub mb-16">Semua data disimpan di browser Anda (LocalStorage). Ekspor file JSON secara berkala untuk cadangan.</p>
+                        <div class="form-stack">
+                            <button id="btnExportJson" class="btn btn-primary">Unduh Cadangan Data (.JSON)</button>
+                            <label class="btn btn-secondary file-btn">
+                                Pulihkan dari File (.JSON)
+                                <input type="file" id="inputImportJson" accept=".json,application/json" hidden>
+                            </label>
+                            <div class="divider"></div>
+                            <button id="btnLoadSampleData" class="btn btn-outline">Muat Ulang Data Contoh</button>
+                            <button id="btnResetAllData" class="btn btn-danger-outline">Hapus Semua Data (Mulai Kosong)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Judul Modal</h3>
+                <button id="btnCloseModal" class="icon-btn" aria-label="Tutup">&times;</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script defer src="app.js"></script>
+</body>
+</html>
